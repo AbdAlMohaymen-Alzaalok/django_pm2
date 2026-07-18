@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8 col-lg-6">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-header text-white text-center py-3"
+                 style="background:linear-gradient(135deg,#6a11cb,#8e44ad,#a855f7);">
+
+                <h3 class="mb-0">
+                    <i class="bi bi-folder-plus"></i>
+                    Create New Project
+                </h3>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        {{ form.as_p }}
+                    </div>
+
+                    <div class="d-grid gap-2">
+
+                        <button type="submit"
+                                class="btn btn-lg text-white"
+                                style="background:linear-gradient(135deg,#6a11cb,#8e44ad,#a855f7);">
+
+                            <i class="bi bi-check-circle-fill"></i>
+                            Create Project
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="card-footer text-center bg-light">
+
+                <a href="{% url 'list' %}"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-arrow-left-circle"></i>
+                    Back to Projects
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
